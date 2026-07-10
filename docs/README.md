@@ -1,20 +1,14 @@
-# Project Documentation (Wiki)
+# Project Documentation
 
-This repository-level docs hub summarizes the current state of the project,
-usage, and the canonical API contract.
+`docs/api-contract.md` is the canonical, PR-reviewed API contract between
+`kakebo-backend` and `kakebo-front` — it stays in this repository because
+it must evolve alongside the code in the same Pull Request.
 
-Primary pages:
-
-- `docs/api-contract.md` — Repository canonical API contract (backend-owned)
-- `docs/project-state.md` — Current state, active areas, boundaries
-- `docs/usage.md` — Quickstart and running instructions
-
-Refer to subproject docs for in-depth technical details, but use this wiki as
-the first place to check project status and the API contract.
+Everything else (project overview, usage, architecture, backend/frontend
+deep dives, contribution guide, and the end-user guide) now lives in the
+**[Project Wiki](https://github.com/srioboo/kakebo/wiki)**.
 
 ## Quick Links
 
-- API Contract: `docs/api-contract.md`
-- Project State: `docs/project-state.md`
-- Usage: `docs/usage.md`
-
+- API Contract (canonical, this repo): [`docs/api-contract.md`](./api-contract.md)
+- Everything else: [Project Wiki](https://github.com/srioboo/kakebo/wiki)

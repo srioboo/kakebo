@@ -5,8 +5,9 @@
 - No hay build único en la raíz; trabaja en el subproyecto que toque.
 
 ## Lee primero
-- Backend: `kakebo-backend/AGENTS.md`, `kakebo-backend/README.md`, `kakebo-backend/docs/00_INDEX.md`.
+- Backend: `kakebo-backend/AGENTS.md`, `kakebo-backend/README.md`, [wiki: Backend-Arquitectura](https://github.com/srioboo/kakebo/wiki/Backend-Arquitectura).
 - Frontend: `kakebo-front/AGENTS.md`, `kakebo-front/README.md`, `kakebo-front/src/routes/+layout.svelte`, `kakebo-front/src/routes/+page.server.js`, `kakebo-front/src/lib/api.js`.
+- Documentación completa (arquitectura, uso, contribución): [Wiki del repo](https://github.com/srioboo/kakebo/wiki).
 
 ## Arquitectura que importa
 - Backend hexagonal por dominio: `expenses/` e `income/` separan `domain/model`, `domain/repository`, `application/service` e `infrastructure/rest`.

@@ -23,7 +23,7 @@ infrastructure/rest/   → Controllers, REST endpoints
 - **Both use Lombok**: Requires annotation processing in Maven compiler
 
 ### Critical Implementation Detail
-Both `Expenses` and `Incomes` **must implement `equals()` and `hashCode()`** for tests to work (see `docs/08_SOLUCION_EQUALS_HASHCODE.md`). Without these, object comparisons in tests fail even with identical values.
+Both `Expenses` and `Incomes` **must implement `equals()` and `hashCode()`** for tests to work (see the [wiki: Backend-Arquitectura](https://github.com/srioboo/kakebo/wiki/Backend-Arquitectura)). Without these, object comparisons in tests fail even with identical values.
 
 ---
 
@@ -229,19 +229,15 @@ services:
 
 ## Documentation Map
 
-### Core Understanding
-- `docs/01_QUICK_START.md` → 30-second dev setup
-- `docs/02_RESUMEN_EJECUTIVO.md` → Problems solved and current state
-- `docs/03_CAMBIOS_REALIZADOS.md` → Detailed change log
+Full narrative documentation lives in the [project wiki](https://github.com/srioboo/kakebo/wiki):
 
 ### Architecture & Patterns
-- `docs/10_MEJORES_PRACTICAS_SPRING.md` → Spring best practices applied
-- `docs/08_SOLUCION_EQUALS_HASHCODE.md` → Entity comparison patterns
-- `docs/07_SOLUCION_WEBTESTCLIENT_ERROR.md` → Testing patterns (RestTemplate vs WebTestClient)
+- [Backend-Arquitectura](https://github.com/srioboo/kakebo/wiki/Backend-Arquitectura) → hexagonal architecture, entities, `equals()`/`hashCode()`
+- [Backend-Entornos-Configuracion](https://github.com/srioboo/kakebo/wiki/Backend-Entornos-Configuracion) → `dev`/`prod` profiles, Flyway
 
-### CI/CD & Quality
-- `docs-ci-cd/11_GUIA_RAPIDA_LINTING.md` → Quick linting guide
-- `docs-ci-cd/23_IMPLEMENTACION_SONARQUBE.md` → SonarQube implementation details
+### Testing & Quality
+- [Backend-Testing](https://github.com/srioboo/kakebo/wiki/Backend-Testing) → RestTemplate vs WebTestClient, common test errors
+- [Backend-Calidad-SonarQube](https://github.com/srioboo/kakebo/wiki/Backend-Calidad-SonarQube) → linting and SonarQube
 
 ---
 
