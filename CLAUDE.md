@@ -108,6 +108,5 @@ Adding new endpoints: extend `src/lib/api.ts`, then connect in `+page.server.ts`
 
 - `AGENTS.md` (root, backend, frontend) — detailed guidance per subproject
 - `docs/api-contract.md` — canonical REST API specification
-- `kakebo-backend/docs/00_INDEX.md` — backend documentation index
-- `kakebo-backend/docs/08_SOLUCION_EQUALS_HASHCODE.md` — entity comparison patterns
+- [Project Wiki](https://github.com/srioboo/kakebo/wiki) — architecture, backend/frontend deep dives (entity comparison patterns, testing, quality), and the end-user guide
 - `specs/` — feature specifications by number

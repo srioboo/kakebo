@@ -1,10 +1,10 @@
 # Kakebo Backend
 
-> Repository docs: `../docs/README.md` (repository wiki) — see `../docs/api-contract.md` for the canonical API contract.
+> Documentación completa: [Wiki del repo](https://github.com/srioboo/kakebo/wiki) — contrato canónico de API en `../docs/api-contract.md`.
 
 Kakebo personal finances project backend - Spring Boot 4.x con arquitectura hexagonal.
 
-**🚀 [Ir a Documentación →](docs/00_INDEX.md)**
+**🚀 [Ir a Documentación →](https://github.com/srioboo/kakebo/wiki/Backend-Arquitectura)**
 
 ## Inicio Rápido
 
@@ -30,18 +30,17 @@ make coverage           # Cobertura de tests
 
 ## 📚 Documentación
 
-Toda la documentación está organizada en la carpeta [`docs/`](docs/00_INDEX.md):
+Toda la documentación técnica está en la [Wiki del repo](https://github.com/srioboo/kakebo/wiki):
 
 | Tema | Descripción |
 |------|-------------|
-| [🚀 Inicio Rápido](docs/01-Inicio-inicio-rapido.md) | Ejecuta la app en 30 segundos |
-| [🏗️ Arquitectura](docs/02-Arquitectura-hexagonal-patrones.md) | Estructura hexagonal y patrones |
-| [🔧 Desarrollo](docs/03-Desarrollo-entornos-configuracion.md) | Entornos, configuración, Docker |
-| [🧪 Testing](docs/04-Testing-patrones-errores-comunes.md) | Tests, errores comunes |
-| [📊 Calidad](docs/05-CalidadCodigo-sonarqube-cobertura.md) | SonarQube, cobertura |
-| [🎨 Referencia](docs/06-Referencia-diagramas-visuales.md) | Diagramas visuales |
+| [🏗️ Arquitectura](https://github.com/srioboo/kakebo/wiki/Backend-Arquitectura) | Estructura hexagonal y patrones |
+| [🔧 Desarrollo](https://github.com/srioboo/kakebo/wiki/Backend-Entornos-Configuracion) | Entornos, configuración, Docker |
+| [🧪 Testing](https://github.com/srioboo/kakebo/wiki/Backend-Testing) | Tests, errores comunes |
+| [📊 Calidad](https://github.com/srioboo/kakebo/wiki/Backend-Calidad-SonarQube) | SonarQube, cobertura |
+| [🎨 Referencia](https://github.com/srioboo/kakebo/wiki/Backend-Diagramas) | Diagramas visuales |
 
-**[→ Ver Índice Completo](docs/00_INDEX.md)**
+**[→ Ver Índice Completo](https://github.com/srioboo/kakebo/wiki)**
 
 ---
 
