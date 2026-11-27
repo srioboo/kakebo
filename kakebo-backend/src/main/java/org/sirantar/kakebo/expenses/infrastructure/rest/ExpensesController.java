@@ -62,7 +62,7 @@ public class ExpensesController {
 	@Operation(summary = "Create a new expense", description = "Create and persist a new expense")
 	public ResponseEntity<Expenses> createExpense(@RequestBody Expenses expenses) {
 		Expenses createdExpense = expensesService.createExpense(expenses);
-		return ResponseEntity.ok(createdExpense);
+		return ResponseEntity.status(HttpStatus.CREATED).body(createdExpense);
 	}
 
 	@PutMapping(path = "/expenses/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)

@@ -85,4 +85,14 @@ class ExpensesFilterRestTest {
             assertThat(e.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
         }
     }
+
+    @Test
+    void createExpense_returnsCreated() {
+        Expenses expense = new Expenses(3, BigDecimal.TEN, "nuevo-gasto",
+            LocalDateTime.of(2025, 10, 10, 1, 0, 0));
+
+        var response = restTemplate.postForEntity(baseUrl + "/expenses", expense, Expenses.class);
+
+        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.CREATED);
+    }
 }
