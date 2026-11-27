@@ -2,6 +2,7 @@ package org.sirantar.kakebo.expenses.infrastructure.rest;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
+import org.sirantar.kakebo.expenses.application.dto.ExpenseDTO;
 import org.sirantar.kakebo.expenses.application.service.ExpensesService;
 import org.sirantar.kakebo.expenses.domain.model.Expenses;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -49,13 +50,12 @@ public class ExpensesController {
 
 	@GetMapping(path = "/expenses/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
 	@Operation(summary = "Get one determined expense", description = "Get all the data related with the expense given in the parameter")
-	public Expenses getExpenseById(
+	public ResponseEntity<ExpenseDTO> getExpenseById(
 		@PathVariable
 		@Parameter(name = "id", description = "Value of the expense identifier", example = "1")
 		Long id) {
-		// TODO - use DTO and conversors
-		// ObjectMapper om = new ObjectMapper();
-		return expensesService.getExpenseById(id);
+		Expenses expense = expensesService.getExpenseById(id);
+		return ResponseEntity.ok(ExpenseDTO.fromEntity(expense));
 	}
 
 	@PostMapping(path = "/expenses", consumes = MediaType.APPLICATION_JSON_VALUE)
