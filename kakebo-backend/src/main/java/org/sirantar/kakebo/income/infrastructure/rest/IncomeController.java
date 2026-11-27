@@ -60,7 +60,7 @@ public class IncomeController {
 	@Operation(summary = "Create a new income", description = "Create and persist a new income")
 	public ResponseEntity<Incomes> createIncome(@RequestBody Incomes incomes) {
 		Incomes createdIncome = incomeService.createIncome(incomes);
-		return ResponseEntity.ok(createdIncome);
+		return ResponseEntity.status(HttpStatus.CREATED).body(createdIncome);
 	}
 
 	@PutMapping(path = "/incomes/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)

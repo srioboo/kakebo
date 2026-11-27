@@ -8,6 +8,8 @@ import org.sirantar.kakebo.income.domain.model.Incomes;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.http.HttpStatus;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.web.client.RestTemplate;
 
 import java.math.BigDecimal;
@@ -16,6 +18,8 @@ import java.time.LocalDateTime;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@ActiveProfiles("dev")
+@TestPropertySource(properties = "spring.sql.init.mode=never")
 public class IncomeRestTest {
 
 	@LocalServerPort
@@ -49,13 +53,11 @@ public class IncomeRestTest {
 	}
 
 	@Test
-	@Disabled
 	void createIncomeTest() {
 		Incomes income = new Incomes(1, BigDecimal.TEN, "new income", LocalDateTime.of(2025, 10, 10, 1, 0, 0));
 
 		var response = restTemplate.postForEntity(baseUrl + "/incomes", income, Incomes.class);
 
-		// TODO: revisar el post, no está devolviendo un 201 Created, sino un 200 OK, revisar el controller
 		assertThat(response.getStatusCode()).isEqualTo(HttpStatus.CREATED);
 	}
 
