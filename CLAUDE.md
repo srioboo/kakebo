@@ -85,8 +85,6 @@ npm run test:e2e       # Playwright (builds + previews first)
 npm run build          # Production build
 ```
 
-**Known issue (April 2026)**: `npm run test:unit` fails in `src/routes/page.svelte.test.ts` due to `@apply inside @keyframes` with Tailwind v4. Validate PostCSS/Tailwind compilation before touching UI tests.
-
 ### Architecture
 
 - **API boundary**: `src/lib/api.ts` — all backend calls go here, reads `VITE_API_BASE_URL` from `.env.local`
