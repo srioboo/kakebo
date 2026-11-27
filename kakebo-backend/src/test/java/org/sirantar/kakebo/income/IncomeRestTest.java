@@ -2,9 +2,10 @@ package org.sirantar.kakebo.income;
 
 import com.jayway.jsonpath.DocumentContext;
 import com.jayway.jsonpath.JsonPath;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.sirantar.kakebo.income.domain.model.Incomes;
+import org.sirantar.kakebo.income.domain.repository.IncomeRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.http.HttpStatus;
@@ -25,6 +26,9 @@ public class IncomeRestTest {
 	@LocalServerPort
 	private int port;
 
+	@Autowired
+	private IncomeRepository incomeRepository;
+
 	private String baseUrl;
 
 	private RestTemplate restTemplate = new RestTemplate();
@@ -35,8 +39,9 @@ public class IncomeRestTest {
 	}
 
 	@Test
-	@Disabled
 	void queryIncomeTest() {
+		incomeRepository.save(new Incomes(1, BigDecimal.TEN, "new income", LocalDateTime.of(2025, 10, 10, 1, 0, 0)));
+
 		var response = restTemplate.getForEntity(baseUrl + "/incomes/1", String.class);
 
 		assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
@@ -49,7 +54,11 @@ public class IncomeRestTest {
 		String name = documentContext.read("$.incomeName");
 		assertThat(name).isEqualTo("new income");
 
-		// TODO add rest
+		Number amount = documentContext.read("$.amount");
+		assertThat(amount.doubleValue()).isEqualTo(10.0);
+
+		String incomeDate = documentContext.read("$.incomeDate");
+		assertThat(incomeDate).isEqualTo("2025-10-10T01:00:00");
 	}
 
 	@Test
