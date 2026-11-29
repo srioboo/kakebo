@@ -5,6 +5,7 @@ import org.sirantar.kakebo.expenses.domain.repository.ExpensesRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -19,6 +20,12 @@ public class ExpensesService {
 
 	public List<Expenses> getExpenses(int year, int month) {
 		return expensesRepository.findByYearAndMonth(year, month);
+	}
+
+	public List<Expenses> getAllExpenses() {
+		List<Expenses> result = new ArrayList<>();
+		expensesRepository.findAll().forEach(result::add);
+		return result;
 	}
 
 	public Expenses getExpenseById(Long id) {
