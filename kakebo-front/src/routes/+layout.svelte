@@ -167,6 +167,16 @@
 					</svelte:fragment>
 					<span>Resumen</span>
 				</AppRailAnchor>
+				<AppRailAnchor href="/datos" title="Datos" active={isActive('/datos')}>
+					<svelte:fragment slot="lead">
+						<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8">
+							<path d="M12 4v11" />
+							<path d="M8 11.5 12 15.5 16 11.5" />
+							<path d="M5 15.5V19h14v-3.5" />
+						</svg>
+					</svelte:fragment>
+					<span>Datos</span>
+				</AppRailAnchor>
 
 				<div class="mt-3 border-t border-[var(--kb-border)] px-1 pt-3">
 					<p class="mb-2 px-1 text-xs font-semibold uppercase tracking-wide kakebo-muted">Período</p>

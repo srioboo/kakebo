@@ -39,6 +39,17 @@ export interface ApiListResponse<T> {
 	data: T[];
 }
 
+export interface ImportRowError {
+	rowNumber: number;
+	reason: string;
+}
+
+export interface ImportSummary {
+	importedCount: number;
+	skippedDuplicateCount: number;
+	errors: ImportRowError[];
+}
+
 export class ApiError extends Error {
 	constructor(
 		public status: number,
@@ -133,11 +144,12 @@ async function fetchApi<T>(
 	const timeoutId = setTimeout(() => controller.abort(), timeout);
 
 	try {
+		const isFormData = options.body instanceof FormData;
 		const response = await fetch(url, {
 			...options,
 			signal: controller.signal,
 			headers: {
-				'Content-Type': 'application/json',
+				...(isFormData ? {} : { 'Content-Type': 'application/json' }),
 				...options.headers,
 			},
 		});
@@ -322,6 +334,24 @@ export async function deleteIncome(id: number): Promise<void> {
 		});
 	} catch (error) {
 		console.error(`Error deleting income ${id}:`, error);
+		throw error;
+	}
+}
+
+// ============================================================================
+// Data Import/Export API
+// ============================================================================
+
+export async function importBankFile(file: File): Promise<ImportSummary> {
+	try {
+		const formData = new FormData();
+		formData.append('file', file);
+		return await fetchApi<ImportSummary>('/data/import', {
+			method: 'POST',
+			body: formData,
+		});
+	} catch (error) {
+		console.error('Error importing bank file:', error);
 		throw error;
 	}
 }
