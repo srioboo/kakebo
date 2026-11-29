@@ -6,17 +6,22 @@ This file is the canonical API contract for the repository. Backend is the sourc
 
 Public endpoints (root path `http://localhost:9090`):
 
-- GET /expenses → list of Expense
-- GET /expenses/{id} → Expense
-- POST /expenses → Expense (creates)
-- PUT /expenses/{id} → Expense (updates, partial fields allowed)
+- GET /expenses → 200, list of Expense
+- GET /expenses/{id} → 200, ExpenseDTO (see note below)
+- POST /expenses → 201 Created, Expense
+- PUT /expenses/{id} → 200, Expense (updates, partial fields allowed) / 404 if not found
 - DELETE /expenses/{id} → 204 No Content
 
-- GET /incomes → list of Income
-- GET /incomes/{id} → Income
-- POST /incomes → Income (creates)
-- PUT /incomes/{id} → Income (updates, partial fields allowed)
+- GET /incomes → 200, list of Income
+- GET /incomes/{id} → 200, Income
+- POST /incomes → 201 Created, Income
+- PUT /incomes/{id} → 200, Income (updates, partial fields allowed) / 404 if not found
 - DELETE /incomes/{id} → 204 No Content
+
+> **Known asymmetry**: `GET /expenses/{id}` returns `ExpenseDTO` (same field
+> shape as `Expense`, built via `ExpenseDTO.fromEntity`) to avoid leaking the
+> JPA entity, while `GET /incomes/{id}` still returns the raw `Incomes`
+> entity. Align `IncomeController` the same way if/when it's revisited.
 
 ## Data Shapes
 
