@@ -4,6 +4,7 @@ import org.sirantar.kakebo.income.domain.model.Incomes;
 import org.sirantar.kakebo.income.domain.repository.IncomeRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -18,6 +19,12 @@ public class IncomeService {
 
 	public List<Incomes> getIncomes(int year, int month) {
 		return incomeRepository.findByYearAndMonth(year, month);
+	}
+
+	public List<Incomes> getAllIncomes() {
+		List<Incomes> result = new ArrayList<>();
+		incomeRepository.findAll().forEach(result::add);
+		return result;
 	}
 
 	public Incomes getIncome(Long id) {
