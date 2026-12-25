@@ -141,3 +141,37 @@ dist
 
 # Dev script pid files
 *.pid
+
+# --- Base de plantilla-repositorio ---
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editores e IDEs
+.idea/*
+!.idea/codeStyles/
+!.idea/inspectionProfiles/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*~
+
+# Variables de entorno y secretos
+.env.*
+!.env.example
+
+# Logs y temporales
+tmp/
+
+# Dependencias y builds habituales
+dist/
+build/
+coverage/
+__pycache__/
+.venv/
+
+# Configuración local de Claude Code
+.claude/settings.local.json
