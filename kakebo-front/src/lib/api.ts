@@ -3,12 +3,23 @@
  * Centralized fetching with error handling, types, and validation
  */
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+// Build-time default (dev: .env.local). In production the server overrides it at
+// startup with the runtime API_BASE_URL (see src/hooks.server.ts), so the same
+// image can point at any backend.
+let apiBaseUrl: string | undefined = import.meta.env.VITE_API_BASE_URL;
 
-if (!API_BASE_URL) {
-	console.warn(
-		'VITE_API_BASE_URL is not defined. Please set it in your .env.local file.',
-	);
+/** Server-only: set the backend base URL from runtime configuration. */
+export function configureApiBaseUrl(url: string | undefined): void {
+	if (url) apiBaseUrl = url;
+}
+
+export function getApiBaseUrl(): string {
+	if (!apiBaseUrl) {
+		console.warn(
+			'API base URL is not defined. Set API_BASE_URL (runtime) or VITE_API_BASE_URL in .env.local.',
+		);
+	}
+	return apiBaseUrl ?? '';
 }
 
 // ============================================================================
@@ -138,7 +149,7 @@ async function fetchApi<T>(
 	endpoint: string,
 	options: FetchOptions = {},
 ): Promise<T> {
-	const url = `${API_BASE_URL}${endpoint}`;
+	const url = `${getApiBaseUrl()}${endpoint}`;
 	const timeout = options.timeout || 30000;
 	const controller = new AbortController();
 	const timeoutId = setTimeout(() => controller.abort(), timeout);

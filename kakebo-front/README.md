@@ -37,7 +37,7 @@ bun run test:e2e
 
 ## Variable de entorno
 
-Para consumir datos reales, define `VITE_API_BASE_URL` (usada por `src/lib/api.ts` para `/incomes` y `/expenses`).
+Para consumir datos reales, define `VITE_API_BASE_URL` en `.env.local` (en Docker/produccion se usa `API_BASE_URL` en runtime) (usada por `src/lib/api.ts` para `/incomes` y `/expenses`).
 
 ## Alternativa con npm
 

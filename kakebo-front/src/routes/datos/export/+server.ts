@@ -1,9 +1,8 @@
 import type { RequestHandler } from './$types';
-
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+import { getApiBaseUrl } from '$lib/api';
 
 export const GET: RequestHandler = async () => {
-	const response = await fetch(`${API_BASE_URL}/data/export`);
+	const response = await fetch(`${getApiBaseUrl()}/data/export`);
 
 	if (!response.ok) {
 		return new Response('No se pudo generar la exportación', { status: response.status });
