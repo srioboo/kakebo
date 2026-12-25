@@ -34,6 +34,17 @@ El homelab necesita un token de solo lectura (`read:packages`) para hacer
 `docker login ghcr.io`, y fija la version a desplegar en su propio `.env`.
 El nombre de las imagenes tampoco se versiona alli.
 
+> **Ojo con `sudo`:** Docker guarda las credenciales en el `~/.docker/config.json`
+> del usuario que ejecuta el cliente. Si el stack se levanta con `sudo`, el login
+> tiene que hacerse tambien como root; si no, GHCR responde `unauthorized` (y
+> Compose interrumpe el resto de descargas, que fallan con `No such image`):
+>
+> ```bash
+> cat token.txt | sudo docker login ghcr.io -u <owner> --password-stdin
+> ```
+>
+> La alternativa es no usar `sudo` si el usuario esta en el grupo `docker`.
+
 ## Base de datos
 
 En una base vacia, Flyway crea las tablas `t_expenses` y `t_incomes`. Ojo: las
