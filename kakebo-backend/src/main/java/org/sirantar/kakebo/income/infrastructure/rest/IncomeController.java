@@ -14,7 +14,7 @@ import org.springframework.web.server.ResponseStatusException;
 import java.time.LocalDate;
 
 @RestController
-@CrossOrigin(origins = "https://localhost:5173")
+@CrossOrigin(origins = "${kakebo.cors.allowed-origins:https://localhost:5173}")
 @RequestMapping("/")
 public class IncomeController {
 
