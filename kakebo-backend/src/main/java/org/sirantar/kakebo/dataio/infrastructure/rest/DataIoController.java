@@ -18,7 +18,7 @@ import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
 @RestController
-@CrossOrigin(origins = "https://localhost:5173")
+@CrossOrigin(origins = "${kakebo.cors.allowed-origins:https://localhost:5173}")
 @RequestMapping("/")
 public class DataIoController {
 
