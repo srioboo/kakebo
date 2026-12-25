@@ -13,7 +13,7 @@
 - Demo de cambio de idioma en cliente: `src/routes/demo/paraglide/+page.svelte`.
 
 ## Flujo de datos y limites
-- Limite Frontend/API: `src/lib/api.ts` usa `import.meta.env.VITE_API_BASE_URL` y llama `/incomes` y `/expenses`.
+- Limite Frontend/API: `src/lib/api.ts` usa `API_BASE_URL` en runtime (lo fija `src/hooks.server.ts`) o, si falta, `import.meta.env.VITE_API_BASE_URL` y llama `/incomes` y `/expenses`.
 - El `load()` server-side de `src/routes/+page.server.ts` devuelve `{ expenses, incomes }` o `{ error }`.
 - `src/routes/+page.svelte` consume `incomes?.data` y `expenses?.data`; mantén esta forma al tocar fetch/load/UI.
 - Si agregas nuevos endpoints, extiende `src/lib/api.ts` y luego conecta en `+page.server.ts` (no fetch directo desde la vista principal).
