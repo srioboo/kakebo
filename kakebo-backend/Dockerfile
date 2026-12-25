@@ -10,7 +10,7 @@ RUN --mount=type=cache,target=/root/.m2 mvn -B -q package -DskipTests \
 	&& cp target/kakebo-*.jar /app/app.jar
 
 # ---- Runtime: solo el JRE, usuario sin privilegios ----
-FROM eclipse-temurin:21-jre-alpine
+FROM eclipse-temurin:25-jre-alpine
 WORKDIR /app
 RUN addgroup -S kakebo && adduser -S -G kakebo kakebo
 COPY --from=build /app/app.jar app.jar
