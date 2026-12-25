@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # ---- Build: SvelteKit con adapter-node ----
-FROM node:24-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json .npmrc ./
 RUN npm ci
@@ -9,7 +9,7 @@ COPY . .
 RUN npm run build && npm prune --omit=dev
 
 # ---- Runtime: servidor Node (`node build`) ----
-FROM node:24-alpine
+FROM node:26-alpine
 WORKDIR /app
 ENV NODE_ENV=production \
 	PORT=3000
