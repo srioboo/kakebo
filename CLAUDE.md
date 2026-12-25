@@ -87,7 +87,7 @@ npm run build          # Production build
 
 ### Architecture
 
-- **API boundary**: `src/lib/api.ts` — all backend calls go here, reads `VITE_API_BASE_URL` from `.env.local`
+- **API boundary**: `src/lib/api.ts` — all backend calls go here, base URL from runtime `API_BASE_URL` (set in `hooks.server.ts`, used by the Docker image), falling back to `VITE_API_BASE_URL` from `.env.local`. Built with `adapter-node` (`node build`)
 - **SSR data load**: `src/routes/+page.server.ts` → calls `api.ts` → returns `{ expenses, incomes }` or `{ error }`
 - **Page shape**: `+page.svelte` consumes `incomes?.data` and `expenses?.data` — maintain this shape when changing fetch/load/UI
 - **Layout shell**: `src/routes/+layout.svelte` with `AppShell/AppBar/AppRail*` components from `src/lib/components/layout/`
@@ -101,6 +101,10 @@ Adding new endpoints: extend `src/lib/api.ts`, then connect in `+page.server.ts`
 - **Java**: Constructor injection preferred; Lombok `@Data` on entities (requires annotation processing in Maven compiler)
 - **TypeScript/JS**: `allowJs` + `checkJs` enabled — JS files are also type-checked
 - **Formatting**: Tabs, single quotes, no trailing commas (`.prettierrc`)
+
+## Deployment
+
+Docker images (`kakebo-backend/Dockerfile`, `kakebo-front/Dockerfile`) are published to a private GHCR by `.github/workflows/docker-publish.yml` on `vX.Y.Z` tags. They are deployed from a separate homelab repo that only pulls them: see `docs/deployment.md`.
 
 ## Key references
 
