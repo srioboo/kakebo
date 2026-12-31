@@ -1,0 +1,74 @@
+# Compila y ejecuta los tests del backend y del front en cada PR, para no tener
+# que probar a mano los cambios (en especial los PR de Dependabot).
+#
+# Fuera de alcance por ahora (ver #72):
+#   - kakebo-admin: no tiene package-lock.json, así que npm ci no funciona (#71).
+#   - npm run lint: hay ficheros del front sin formatear.
+#   - Tests e2e (Playwright).
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Un push nuevo al PR cancela la ejecución anterior.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: kakebo-backend
+    steps:
+      - uses: actions/checkout@v7
+
+      # Misma distribución y versión que el Dockerfile del backend.
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: kakebo-backend/pom.xml
+
+      - name: Tests
+        run: ./mvnw -B -ntp test
+
+  front:
+    name: Front
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: kakebo-front
+    steps:
+      - uses: actions/checkout@v7
+
+      # Misma versión de Node que el Dockerfile del front.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          cache: npm
+          cache-dependency-path: kakebo-front/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci --no-audit --no-fund
+
+      # build va antes de check: genera src/lib/paraglide, sin el cual
+      # svelte-check falla con "Cannot find module '$lib/paraglide/runtime'".
+      - name: Build
+        run: npm run build
+
+      - name: Check
+        run: npm run check
+
+      - name: Tests unitarios
+        run: npm run test:unit -- --run
