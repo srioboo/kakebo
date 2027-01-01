@@ -39,9 +39,10 @@ updates:
           - patch
 
   - package-ecosystem: npm
+    # kakebo-admin queda fuera hasta que se reimplemente (#85): es la plantilla de
+    # SvelteKit sin cambios y no está en el CI. Volver a añadirlo con el admin nuevo.
     directories:
       - "/kakebo-front"
-      - "/kakebo-admin"
     target-branch: develop
     schedule:
       interval: weekly
