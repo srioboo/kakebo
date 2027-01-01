@@ -1,5 +1,6 @@
-# Compila y ejecuta los tests del backend y del front en cada PR, para no tener
-# que probar a mano los cambios (en especial los PR de Dependabot).
+# Compila y ejecuta los tests del backend y del front en cada PR y en cada push
+# a develop y main, para no tener que probar a mano los cambios (en especial los
+# PR de Dependabot).
 #
 # Fuera de alcance por ahora (ver #72):
 #   - kakebo-admin: no tiene package-lock.json, así que npm ci no funciona (#71).
@@ -9,6 +10,10 @@ name: CI
 
 on:
   pull_request:
+    branches: [develop, main]
+  # También al fusionar, para detectar lo que entra sin pasar por el CI del PR
+  # (por ejemplo, PR abiertos antes de que existiera este workflow, como #63).
+  push:
     branches: [develop, main]
   workflow_dispatch:
 
