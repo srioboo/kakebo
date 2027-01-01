@@ -26,4 +26,6 @@
 *.xlsx binary
 *.zip binary
 *.tgz binary
+*.webp binary
+*.lockb binary
 
