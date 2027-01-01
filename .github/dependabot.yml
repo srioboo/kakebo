@@ -64,6 +64,19 @@ updates:
     target-branch: develop
     schedule:
       interval: weekly
+    # El JDK va en el tag de la imagen (maven:3.9-eclipse-temurin-21, eclipse-temurin:21-jre-alpine).
+    # Un cambio de JDK no se acepta desde Dependabot: se hace a propósito, a la vez en
+    # pom.xml, .sdkmanrc y Dockerfile (con JDK 27 Lombok no compila, ver #80).
+    # En maven se ignoran también las minor: Dependabot lee 3.9 → 3.10 como minor y cambia
+    # a la vez el sufijo del JDK (PR #49). La versión de Maven se sube junto con el JDK.
+    ignore:
+      - dependency-name: maven
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
+      - dependency-name: eclipse-temurin
+        update-types:
+          - version-update:semver-major
     commit-message:
       prefix: chore
       include: scope
