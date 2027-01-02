@@ -3,7 +3,7 @@
 ## Contexto rapido
 - Stack: SvelteKit 2 + Svelte 5 + Vite 6 + TailwindCSS 4 + Paraglide (i18n).
 - Objetivo actual del repo: frontend de Kakebo con vistas base (`/`, `/diario`, `/resumen`, `/ayuda`) y consumo de API externa.
-- Fuente de convenciones existente: `README.md` (plantilla Svelte con notas de npm/bun).
+- Fuente de convenciones existente: `README.md` (comandos con npm).
 
 ## Mapa de arquitectura (leer primero)
 - Shell global y navegacion: `src/routes/+layout.svelte`.
@@ -25,7 +25,7 @@
 - Mensajes fuente: `messages/es.json` y `messages/en.json`.
 
 ## Workflows de desarrollo
-- Dev server: `npm run dev` (alternativa disponible en README: `bun run dev`).
+- Dev server: `npm run dev`. Se usa solo npm: no añadir otros lockfiles (`bun.lock`, `yarn.lock`).
 - Calidad estatica: `npm run check`, `npm run lint`, `npm run format`.
 - Unit tests: `npm run test:unit` (Vitest workspace cliente/servidor en `vite.config.ts`).
 - E2E: `npm run test:e2e` (Playwright levanta `npm run build && npm run preview`, config en `playwright.config.ts`).
