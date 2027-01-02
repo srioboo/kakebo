@@ -4,6 +4,10 @@
 # Los títulos de sus PR llevan el prefijo de Conventional Commits ("ci: bump ...",
 # "chore(deps): bump ...") para que pasen la Action "PR title".
 # Los PR van a develop, la rama de integración (ver CONTRIBUTING.md).
+#
+# Para que haya pocos PR (#108): calendario mensual y todo agrupado. Cada ecosistema
+# abre como mucho un PR de minor/patch y otro de versiones mayores al mes; los avisos
+# de seguridad de npm llegan también juntos en un solo PR.
 version: 2
 updates:
   # Versiones de las GitHub Actions usadas en .github/workflows
@@ -11,7 +15,7 @@ updates:
     directory: /
     target-branch: develop
     schedule:
-      interval: weekly
+      interval: monthly
     commit-message:
       prefix: ci
     labels:
@@ -25,7 +29,7 @@ updates:
     directory: /kakebo-backend
     target-branch: develop
     schedule:
-      interval: weekly
+      interval: monthly
     commit-message:
       prefix: chore
       include: scope
@@ -37,26 +41,55 @@ updates:
         update-types:
           - minor
           - patch
+      maven-major:
+        update-types:
+          - major
 
   - package-ecosystem: npm
     # kakebo-admin queda fuera hasta que se reimplemente (#85): es la plantilla de
     # SvelteKit sin cambios y no está en el CI. Volver a añadirlo con el admin nuevo.
+    # "/" es husky, commitlint y standard-version (solo para los commits y las versiones).
     directories:
+      - "/"
       - "/kakebo-front"
     target-branch: develop
     schedule:
-      interval: weekly
+      interval: monthly
     commit-message:
       prefix: chore
       include: scope
     labels:
       - dependencies
     open-pull-requests-limit: 5
+    # Migraciones que ya tienen su issue: no se pueden fusionar solas y Dependabot las
+    # volvería a proponer con cada versión nueva. Quitar cada bloque al cerrar su issue.
+    ignore:
+      # #77: SvelteKit 3 y Vite 8 (se suben a la vez)
+      - dependency-name: "@sveltejs/kit"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "vite"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@sveltejs/adapter-node"
+        update-types: ["version-update:semver-major"]
+      # #78: ESLint 10 y eslint-plugin-svelte 3
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@eslint/js"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "eslint-plugin-svelte"
+        update-types: ["version-update:semver-major"]
     groups:
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
       npm-minor-and-patch:
         update-types:
           - minor
           - patch
+      npm-major:
+        update-types:
+          - major
 
   - package-ecosystem: docker
     directories:
@@ -64,7 +97,7 @@ updates:
       - "/kakebo-front"
     target-branch: develop
     schedule:
-      interval: weekly
+      interval: monthly
     # El JDK va en el tag de la imagen (maven:3.9-eclipse-temurin-21, eclipse-temurin:21-jre-alpine).
     # Un cambio de JDK no se acepta desde Dependabot: se hace a propósito, a la vez en
     # pom.xml, .sdkmanrc y Dockerfile. Se ignoran TODAS las actualizaciones de estas dos
@@ -85,3 +118,6 @@ updates:
         update-types:
           - minor
           - patch
+      docker-major:
+        update-types:
+          - major
