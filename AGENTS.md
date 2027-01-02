@@ -26,6 +26,6 @@
 
 ## Flujos de trabajo útiles
 - Backend: `make start`, `make test`, `make coverage`, `make lint` o `./mvnw spring-boot:run -Dspring.profiles.active=dev`.
-- Frontend: `bun run dev`, `bun run check`, `bun run lint`, `bun run test:unit`, `bun run test:e2e`.
+- Frontend: `npm run dev`, `npm run check`, `npm run lint`, `npm run test:unit`, `npm run test:e2e`. El proyecto usa solo npm (`package-lock.json`).
 - Al añadir endpoints backend, actualiza primero el servicio/controlador y luego `kakebo-front/src/lib/api.js` + `+page.server.js`.
 
